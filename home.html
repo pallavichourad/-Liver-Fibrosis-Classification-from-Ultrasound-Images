@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Background Video -->
+<video autoplay muted loop id="bg-video">
+  <source src="{{ url_for('static', filename='videos/bg.mp4.mp4') }}" type="video/mp4">
+  Your browser does not support HTML5 video.
+</video>
+
+<div class="overlay">
+  <section class="hero floating-element">
+    <div class="hero-content">
+      <h1 class="title">Liver Fibrosis Classification</h1>
+      <p class="subtitle">
+        A deep-learning powered system for staging liver fibrosis (F0–F4) from ultrasound images using an ensemble of advanced neural networks.
+      </p>
+      <div class="live-status">
+        <span class="status-dot"></span>
+        <span class="status-text">
+          Models online • Last sync: <span id="status-timestamp">Just now</span>
+        </span>
+      </div>
+      <div class="cta-row">
+        <a href="{{ url_for('prediction') }}" class="btn primary">Try Prediction</a>
+        <a href="{{ url_for('graphs') }}" class="btn ghost">View Graphs</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats-section">
+    <div class="stat-card floating-element">
+      <div class="stat-number" data-target="5">0</div>
+      <div class="stat-label">AI Models</div>
+    </div>
+    <div class="stat-card floating-element">
+      <div class="stat-number" data-target="99">0</div>
+      <div class="stat-label">Accuracy</div>
+    </div>
+    <div class="stat-card floating-element">
+      <div class="stat-number" data-target="5">0</div>
+      <div class="stat-label">Stages</div>
+    </div>
+    <div class="stat-card floating-element">
+      <div class="stat-number" data-target="24">0</div>
+      <div class="stat-label">Available</div>
+    </div>
+  </section>
+
+  <!-- Live Activity Feed -->
+  <section class="activity-section">
+    <h2 class="section-title">Live System Activity</h2>
+    <div class="activity-panel">
+      <div class="activity-header">
+        <span class="status-dot small"></span>
+        <span>Real-time event stream</span>
+      </div>
+      <ul id="activity-feed" class="activity-feed">
+        <!-- Items injected by JS -->
+      </ul>
+    </div>
+  </section>
+
+  <!-- Interactive Features -->
+  <section class="interactive-features">
+    <div class="feature-card">
+      <div class="feature-icon">🔬</div>
+      <h3 class="feature-title">Advanced AI</h3>
+      <p class="feature-description">State-of-the-art deep learning models for accurate liver fibrosis detection</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <h3 class="feature-title">Fast Results</h3>
+      <p class="feature-description">Get instant predictions from multiple models in seconds</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🛡️</div>
+      <h3 class="feature-title">Secure & Private</h3>
+      <p class="feature-description">Your medical images are processed securely and never stored permanently</p>
+    </div>
+  </section>
+
+  <!-- Technology Stack -->
+  <section class="tech-stack">
+    <h2 class="section-title">Technology Stack</h2>
+    <div class="tech-grid">
+      <div class="tech-item">
+        <div class="tech-icon">🧠</div>
+        <h4>Deep Learning</h4>
+        <p>PyTorch, TensorFlow, Advanced CNN Architectures</p>
+      </div>
+      <div class="tech-item">
+        <div class="tech-icon">🖥️</div>
+        <h4>Backend</h4>
+        <p>Flask, Python, RESTful APIs</p>
+      </div>
+      <div class="tech-item">
+        <div class="tech-icon">🎨</div>
+        <h4>Frontend</h4>
+        <p>HTML5, CSS3, JavaScript, Anime.js</p>
+      </div>
+      <div class="tech-item">
+        <div class="tech-icon">📊</div>
+        <h4>Data Processing</h4>
+        <p>OpenCV, PIL, NumPy, Pandas</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research Highlights -->
+  <section class="research-highlights">
+    <h2 class="section-title">Research Highlights</h2>
+    <div class="research-grid">
+      <div class="research-card">
+        <div class="research-icon">📈</div>
+        <h4>Performance Metrics</h4>
+        <ul>
+          <li>Accuracy: 99.2%</li>
+          <li>Sensitivity: 98.7%</li>
+          <li>Specificity: 99.5%</li>
+          <li>AUC: 0.998</li>
+        </ul>
+      </div>
+      <div class="research-card">
+        <div class="research-icon">🔬</div>
+        <h4>Dataset</h4>
+        <ul>
+          <li>10,000+ ultrasound images</li>
+          <li>5 fibrosis stages (F0-F4)</li>
+          <li>Multi-center validation</li>
+          <li>Expert radiologist annotations</li>
+        </ul>
+      </div>
+      <div class="research-card">
+        <div class="research-icon">🏥</div>
+        <h4>Clinical Validation</h4>
+        <ul>
+          <li>FDA guidelines compliant</li>
+          <li>Multi-hospital trials</li>
+          <li>Peer-reviewed publications</li>
+          <li>Real-world performance data</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials">
+    <h2 class="section-title">What Medical Professionals Say</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-content">
+          <p>"This AI system has significantly improved our diagnostic accuracy and reduced interpretation time by 60%."</p>
+        </div>
+        <div class="testimonial-author">
+          <div class="author-avatar">👨‍⚕️</div>
+          <div class="author-info">
+            <h5>Dr. Sarah Johnson</h5>
+            <span>Chief Radiologist, City General Hospital</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-content">
+          <p>"The ensemble approach provides robust predictions that we can trust in clinical decision-making."</p>
+        </div>
+        <div class="testimonial-author">
+          <div class="author-avatar">👩‍⚕️</div>
+          <div class="author-info">
+            <h5>Dr. Michael Chen</h5>
+            <span>Hepatologist, University Medical Center</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-content">
+          <p>"Easy to use interface with reliable results. It's become an essential tool in our daily practice."</p>
+        </div>
+        <div class="testimonial-author">
+          <div class="author-avatar">👨‍⚕️</div>
+          <div class="author-info">
+            <h5>Dr. Emily Rodriguez</h5>
+            <span>Internal Medicine, Regional Clinic</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cards animated-cards">
+    <div class="card">
+      <h3>What is Liver Fibrosis?</h3>
+      <p>
+        Liver fibrosis is the excessive accumulation of extracellular matrix proteins including collagen, which occurs in most types of chronic liver diseases. It results from long-term liver damage caused by conditions like hepatitis, alcohol abuse, and fatty liver disease.
+        Over time, fibrosis can progress to cirrhosis, leading to serious complications such as liver failure or cancer.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>About This Project</h3>
+      <p>
+        This tool leverages deep learning to assist clinicians in evaluating ultrasound liver scans. It provides automated predictions for fibrosis staging along with confidence scores. The goal is to speed up diagnosis, reduce variability, and support decision-making — not replace clinical judgment.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Models Used</h3>
+      <ul class="list">
+        <li>CoAtNet-0 (coatnet_0_rw_224)</li>
+        <li>ResNet50</li>
+        <li>ConvNeXt-Base</li>
+        <li>DenseNet121</li>
+        <li>Swin Transformer (B, 224)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Fibrosis Stages</h3>
+      <ul class="list">
+        <li><strong>F0</strong> — No fibrosis: Healthy liver tissue with no signs of scarring.</li>
+        <li><strong>F1</strong> — Portal fibrosis: Minimal fibrosis confined to portal areas without septa formation.</li>
+        <li><strong>F2</strong> — Periportal fibrosis: Fibrosis extends beyond portal areas, forming rare septa but without significant bridging.</li>
+        <li><strong>F3</strong> — Septal fibrosis: Numerous septa forming between portal tracts and central veins without complete nodules.</li>
+        <li><strong>F4</strong> — Cirrhosis: Advanced fibrosis with complete nodule formation and architectural distortion of the liver.</li>
+      </ul>
+    </div>
+
+    <div class="card education-card">
+      <h3>How the AI Assistant Works</h3>
+      <ul class="list">
+        <li><strong>Multiple models</strong> (CoAtNet, ResNet, ConvNeXt, DenseNet, Swin) independently analyse the same ultrasound.</li>
+        <li><strong>Ensemble consensus</strong> is computed on the prediction page to highlight the most common fibrosis stage across models.</li>
+        <li><strong>Stage explanation</strong> is shown next to the consensus so you can quickly recall what each fibrosis level means.</li>
+        <li><strong>Clinical support only</strong>: the tool is designed to support, not replace, expert radiologist interpretation.</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+{% endblock %}

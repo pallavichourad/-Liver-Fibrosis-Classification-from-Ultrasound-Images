@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Liver Fibrosis Classification</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+  <div id="page-transition"></div>
+  <div id="cursor-glow"></div>
+  <nav class="navbar animated-nav">
+    <div class="nav-inner">
+      <a class="brand" href="{{ url_for('home') }}">Fibrosis AI</a>
+      <div class="links">
+        <a class="nav-link {% if request.endpoint == 'home' %}active{% endif %}" href="{{ url_for('home') }}">Home</a>
+        <a class="nav-link {% if request.endpoint == 'graphs' %}active{% endif %}" href="{{ url_for('graphs') }}">Graphs</a>
+        <a class="nav-link {% if request.endpoint == 'prediction' %}active{% endif %}" href="{{ url_for('prediction') }}">Prediction</a>
+        <button id="theme-toggle" type="button" class="nav-link theme-toggle">Dark mode</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer animated-footer">
+    <div class="footer-inner">
+      <span>© {{ 2025 }} Fibrosis AI — Liver Fibrosis Classification</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="page-title">Model Performance Graphs</h2>
+
+{% if graphs and graphs|length > 0 %}
+  <div class="grid-graphs animated-graphs">
+    {% for g in graphs %}
+      <div class="graph-card">
+        <div class="graph-title">{{ g.label }}</div>
+        <img src="{{ g.url }}" alt="{{ g.label }} graph" class="graph-img">
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty">
+    <p>No graphs found yet. Drop PNG/JPG files into <code>static/graphs/</code> to display them here.</p>
+  </div>
+{% endif %}
+{% endblock %}
